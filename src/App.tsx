@@ -63,7 +63,7 @@ type ModalState = { type: "create" } | { type: "message"; recipient: string } | 
 
 const pachmarhiPost = {
   author: "Vaishali",
-  avatar: "/images/vaishali.jpg",
+  avatar: `${import.meta.env.BASE_URL}images/vaishali.jpg`,
   verified: true,
   rating: "4.8",
   hosted: "6 trips hosted",
@@ -71,7 +71,7 @@ const pachmarhiPost = {
   body: "Anyone up for a New Year hike in Pachmarhi? I'm looking for buddies to catch sunrise at Dhoopgarh and explore the waterfalls after. I've got a loose itinerary and room for a few more.",
   extra:
     "We can start from Pachmarhi town just before dawn, take the forest trail, and stop for chai on the way back. Happy to share the route and timings.",
-  image: "/images/pachmarhi-sunrise.jpg",
+  image: `${import.meta.env.BASE_URL}images/pachmarhi-sunrise.jpg`,
   imageAlt: "A hiker watching sunrise over the misty green hills of Pachmarhi",
   likes: 12,
   commentCount: 3,
@@ -84,14 +84,14 @@ const seedPosts: FeedPost[] = [
   {
     id: "nisha-1",
     author: "Nisha Rao",
-    avatar: "/images/nisha.jpg",
+    avatar: `${import.meta.env.BASE_URL}images/nisha.jpg`,
     verified: false,
     rating: "4.9",
     hosted: "3 trips hosted",
     time: "Posted 5 h ago",
     body: "The best mornings are made for getting a little lost. I'm planning a slow trail walk through the rainforest this weekend.",
     extra: "We'll keep the group small, take plenty of breaks, and finish with breakfast nearby. New faces are always welcome.",
-    image: "/images/trekkers.jpg",
+    image: `${import.meta.env.BASE_URL}images/trekkers.jpg`,
     imageAlt: "Travelers walking together on a green forest trail",
     likes: 24,
     commentCount: 8,
@@ -100,14 +100,14 @@ const seedPosts: FeedPost[] = [
   {
     id: "alex-1",
     author: "Alex Moreno",
-    avatar: "/images/alex.jpg",
+    avatar: `${import.meta.env.BASE_URL}images/alex.jpg`,
     verified: false,
     rating: "4.7",
     hosted: "2 trips hosted",
     time: "Posted yesterday",
     body: "A few days with good people, a quiet beach, and absolutely no plans. That's the whole itinerary.",
     extra: "I'll be around Siargao next month if anyone wants to explore the island together.",
-    image: "/images/travel-friends.jpg",
+    image: `${import.meta.env.BASE_URL}images/travel-friends.jpg`,
     imageAlt: "Friends spending a relaxed afternoon together outdoors",
     likes: 18,
     commentCount: 5,
@@ -116,9 +116,9 @@ const seedPosts: FeedPost[] = [
 ];
 
 const people = [
-  { name: "Nisha Rao", place: "Bengaluru, India", avatar: "/images/nisha.jpg" },
-  { name: "Alex Moreno", place: "Lisbon, Portugal", avatar: "/images/alex.jpg" },
-  { name: "Leila Haddad", place: "Dubai, UAE", avatar: "/images/leila.jpg" },
+  { name: "Nisha Rao", place: "Bengaluru, India", avatar: `${import.meta.env.BASE_URL}images/nisha.jpg` },
+  { name: "Alex Moreno", place: "Lisbon, Portugal", avatar: `${import.meta.env.BASE_URL}images/alex.jpg` },
+  { name: "Leila Haddad", place: "Dubai, UAE", avatar: `${import.meta.env.BASE_URL}images/leila.jpg` },
 ];
 
 const initialComments: Record<string, FeedComment[]> = {
@@ -126,21 +126,21 @@ const initialComments: Record<string, FeedComment[]> = {
     {
       id: "comment-p1-1",
       author: "Nisha Rao",
-      avatar: "/images/nisha.jpg",
+      avatar: `${import.meta.env.BASE_URL}images/nisha.jpg`,
       text: "Sunrise at Dhoopgarh is so worth it. I'd love to join!",
       time: "1 h ago",
     },
     {
       id: "comment-p1-2",
       author: "Alex Moreno",
-      avatar: "/images/alex.jpg",
+      avatar: `${import.meta.env.BASE_URL}images/alex.jpg`,
       text: "This sounds like a lovely way to start the year.",
       time: "48 min ago",
     },
     {
       id: "comment-p1-3",
       author: "Leila Haddad",
-      avatar: "/images/leila.jpg",
+      avatar: `${import.meta.env.BASE_URL}images/leila.jpg`,
       text: "Please share the route when you have it!",
       time: "22 min ago",
     },
@@ -149,21 +149,21 @@ const initialComments: Record<string, FeedComment[]> = {
     {
       id: "comment-p2-1",
       author: "Nisha Rao",
-      avatar: "/images/nisha.jpg",
+      avatar: `${import.meta.env.BASE_URL}images/nisha.jpg`,
       text: "Sunrise at Dhoopgarh is so worth it. I'd love to join!",
       time: "1 h ago",
     },
     {
       id: "comment-p2-2",
       author: "Alex Moreno",
-      avatar: "/images/alex.jpg",
+      avatar: `${import.meta.env.BASE_URL}images/alex.jpg`,
       text: "This sounds like a lovely way to start the year.",
       time: "48 min ago",
     },
     {
       id: "comment-p2-3",
       author: "Leila Haddad",
-      avatar: "/images/leila.jpg",
+      avatar: `${import.meta.env.BASE_URL}images/leila.jpg`,
       text: "Please share the route when you have it!",
       time: "22 min ago",
     },
@@ -172,7 +172,7 @@ const initialComments: Record<string, FeedComment[]> = {
     {
       id: "comment-n1-1",
       author: "Vaishali",
-      avatar: "/images/vaishali.jpg",
+      avatar: `${import.meta.env.BASE_URL}images/vaishali.jpg`,
       text: "A forest walk sounds perfect for the weekend.",
       time: "3 h ago",
     },
@@ -455,7 +455,7 @@ function PostCard({
             ))}
           </div>
           <form className="comment-form" onSubmit={onSubmitComment}>
-            <Avatar src="/images/me.jpg" alt="Your profile" className="comment-avatar" />
+            <Avatar src={`${import.meta.env.BASE_URL}images/me.jpg`} alt="Your profile" className="comment-avatar" />
             <label className="comment-input-wrap">
               <span className="sr-only">Write a comment</span>
               <input
@@ -494,8 +494,8 @@ function RecommendationSidebar({
   onToast: (message: string) => void;
 }) {
   const groups = [
-    { name: "Weekend Trekkers", members: "2.4k members", image: "/images/trekkers.jpg" },
-    { name: "Solo, Not Alone", members: "1.8k members", image: "/images/travel-friends.jpg" },
+    { name: "Weekend Trekkers", members: "2.4k members", image: `${import.meta.env.BASE_URL}images/trekkers.jpg` },
+    { name: "Solo, Not Alone", members: "1.8k members", image: `${import.meta.env.BASE_URL}images/travel-friends.jpg` },
   ];
 
   return (
@@ -538,7 +538,7 @@ function RecommendationSidebar({
             className="destination-item"
             onClick={() => onToast("Exploring Siargao, Philippines")}
           >
-            <img src="/images/siargao.jpg" alt="Turquoise shoreline in Siargao" />
+            <img src={`${import.meta.env.BASE_URL}images/siargao.jpg`} alt="Turquoise shoreline in Siargao" />
             <span className="destination-name">Siargao</span>
             <span className="destination-place">Philippines</span>
           </button>
@@ -547,7 +547,7 @@ function RecommendationSidebar({
             className="destination-item"
             onClick={() => onToast("Exploring Cappadocia, Turkiye")}
           >
-            <img src="/images/cappadocia.jpg" alt="Hot air balloons above Cappadocia" />
+            <img src={`${import.meta.env.BASE_URL}images/cappadocia.jpg`} alt="Hot air balloons above Cappadocia" />
             <span className="destination-name">Cappadocia</span>
             <span className="destination-place">T&uuml;rkiye</span>
           </button>
@@ -637,7 +637,7 @@ function FeedDialog({
         <form onSubmit={submit}>
           {isCreate ? (
             <div className="dialog-author">
-              <Avatar src="/images/me.jpg" alt="Your profile" className="dialog-avatar" />
+              <Avatar src={`${import.meta.env.BASE_URL}images/me.jpg`} alt="Your profile" className="dialog-avatar" />
               <div>
                 <strong>Maya Chen</strong>
                 <span>Share with the Travel Buddy community</span>
@@ -802,7 +802,7 @@ export default function App() {
     const comment: FeedComment = {
       id: `comment-${Date.now()}`,
       author: "Maya Chen",
-      avatar: "/images/me.jpg",
+      avatar: `${import.meta.env.BASE_URL}images/me.jpg`,
       text,
       time: "Just now",
     };
@@ -818,7 +818,7 @@ export default function App() {
     const newPost: FeedPost = {
       id: `post-${Date.now()}`,
       author: "Maya Chen",
-      avatar: "/images/me.jpg",
+      avatar: `${import.meta.env.BASE_URL}images/me.jpg`,
       verified: false,
       rating: "4.9",
       hosted: "2 trips hosted",
@@ -967,12 +967,12 @@ export default function App() {
               aria-label="Open profile menu"
               aria-expanded={profileOpen}
             >
-              <Avatar src="/images/me.jpg" alt="Maya Chen" className="profile-avatar" />
+              <Avatar src={`${import.meta.env.BASE_URL}images/me.jpg`} alt="Maya Chen" className="profile-avatar" />
             </button>
             {profileOpen && (
               <div className="popover profile-popover" role="menu">
                 <div className="profile-popover-heading">
-                  <Avatar src="/images/me.jpg" alt="Maya Chen" className="profile-popover-avatar" />
+                  <Avatar src={`${import.meta.env.BASE_URL}images/me.jpg`} alt="Maya Chen" className="profile-popover-avatar" />
                   <div>
                     <strong>Maya Chen</strong>
                     <span>Travel Buddy member</span>
